@@ -1,0 +1,38 @@
+# ── Secrets — never commit real credentials ─────────────────────────────
+.env
+.env.local
+.streamlit/secrets.toml
+
+# ── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# ── Virtual environments ──────────────────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ── Trained model artifacts (large binaries — train on Kaggle, don't commit) ──
+models/*.pt
+models/*.pth
+models/*.pkl
+!models/.gitkeep
+
+# ── Data (large datasets — download separately, don't commit) ────────────
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# ── OS / editor cruft ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ── Streamlit runtime ─────────────────────────────────────────────────────
+.streamlit/logs/

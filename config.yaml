@@ -1,0 +1,42 @@
+model:
+  d_model: 256
+  n_layers: 4
+  d_state: 16
+  n_filters: 32
+  n_severity: 4
+  window_size: 100
+  n_sensors: 8
+
+raps:
+  alpha: 0.10
+  lambda_reg: 0.01
+
+pomdp:
+  n_states: 5
+  n_actions: 5
+  discount: 0.99
+  cvar_beta: 0.10
+  costs:
+    continue:        [0,    50,   200,  0,    18000]
+    schedule:        [1200, 1200, 1200, 1200, 1200]
+    emergency:       [400,  400,  400,  400,  400]
+    inspect_sensor:  [80,   80,   80,   80,   80]
+    human_review:    [100,  100,  100,  100,  100]
+  transition:
+    - [0.990, 0.008, 0.001, 0.001, 0.000]
+    - [0.150, 0.700, 0.130, 0.010, 0.010]
+    - [0.000, 0.000, 0.820, 0.010, 0.170]
+    - [0.200, 0.050, 0.020, 0.700, 0.030]
+    - [0.000, 0.000, 0.100, 0.000, 0.900]
+
+sensors:
+  names: ["PS1","PS2","PS3","PS4","PS5","PS6","FS1","VS1"]
+  units: ["bar","bar","bar","bar","bar","bar","L/min","mm/s"]
+  nominal_mean: [158.0, 104.0, 30.5, 8.0, 8.5, 8.5, 2.15, 0.52]
+  nominal_std:  [8.0,   7.0,   3.0,  0.6, 0.4, 0.4, 0.12, 0.08]
+
+app:
+  model_path: "models/hydraulic_model.pt"
+  raps_path:  "models/raps_calibration.pkl"
+  rhino_path: "models/rhino_graph.pkl"
+  refresh_ms: 1500
